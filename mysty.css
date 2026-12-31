@@ -1,0 +1,142 @@
+:root {
+  --gold: #f6d365;
+  --gold-dark: #fda085;
+  --rose: #ff9a9e;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --border-glass: rgba(255, 255, 255, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #1b1f4a 0%, #0d102b 45%, #050611 100%);
+  font-family: "Battambang", sans-serif;
+  color: #fff;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glass);
+  border-radius: 28px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 35px rgba(246, 211, 101, 0.15);
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, rgba(246, 211, 101, 0.25), rgba(255, 154, 158, 0.25));
+  border: 1px solid rgba(246, 211, 101, 0.5);
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-family: "Moul", serif;
+  font-size: 1.65rem;
+  line-height: 1.6;
+  background: linear-gradient(135deg, #fff5d6, #f6d365, #ff9a9e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+
+.year {
+  font-family: "Playfair Display", serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(246, 211, 101, 0.6);
+  margin-bottom: 24px;
+}
+
+.photo-wrapper {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin: 0 auto 24px;
+}
+
+.photo-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--gold),
+    var(--rose),
+    #fbc2eb,
+    var(--gold-dark),
+    var(--gold)
+  );
+  animation: spinRing 6s linear infinite;
+  box-shadow: 0 0 25px rgba(255, 154, 158, 0.45);
+}
+
+@keyframes spinRing {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #121536;
+  background: #1c1f42;
+  z-index: 1;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.photo-wrapper:hover .photo-frame img {
+  transform: scale(1.06);
+}
+
+.message {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #f1f2f6;
+  margin-bottom: 24px;
+  padding: 0 8px;
+}
+
+.message strong {
+  color: var(--gold);
+}
+
+.signature {
+  font-style: italic;
+  color: #ffd1d4;
+  font-size: 0.95rem;
+}
